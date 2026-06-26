@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05060e"/>
+      <stop offset="0.55" stop-color="#1f1a52"/>
+      <stop offset="0.78" stop-color="#8c4072"/>
+      <stop offset="1" stop-color="#ff7a3b"/>
+    </linearGradient>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff"/>
+      <stop offset="0.5" stop-color="#3b82ff"/>
+      <stop offset="1" stop-color="#a855ff"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe98a"/>
+      <stop offset="0.6" stop-color="#ff7a3b"/>
+      <stop offset="1" stop-color="#ff2d55"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="440" fill="url(#sky)"/>
+  <circle cx="640" cy="300" r="150" fill="url(#sun)" opacity="0.9"/>
+  <g fill="#05060e">
+    <rect x="540" y="250" width="200" height="8"/><rect x="540" y="270" width="200" height="8"/>
+    <rect x="540" y="292" width="200" height="10"/><rect x="540" y="316" width="200" height="12"/>
+  </g>
+
+  <!-- skyline -->
+  <g fill="#0e1430" opacity="0.92">
+    <rect x="60" y="150" width="54" height="160"/><rect x="130" y="110" width="40" height="200"/>
+    <rect x="185" y="190" width="60" height="120"/><rect x="980" y="170" width="50" height="140"/>
+    <rect x="1045" y="120" width="44" height="190"/><rect x="1100" y="200" width="64" height="110"/>
+    <rect x="1175" y="150" width="46" height="160"/>
+  </g>
+
+  <!-- road -->
+  <polygon points="500,440 780,440 720,300 560,300" fill="#16181f"/>
+  <polygon points="560,300 720,300 700,260 580,260" fill="#1a1d28"/>
+  <g fill="#f2f2f2">
+    <polygon points="636,440 644,440 642,360 638,360"/>
+    <polygon points="639,345 641,345 640,300 639,300"/>
+  </g>
+  <polygon points="500,440 560,300 566,302 512,440" fill="#ff3b6b"/>
+  <polygon points="780,440 720,300 714,302 768,440" fill="#ff3b6b"/>
+
+  <text x="640" y="150" text-anchor="middle" font-size="110" font-weight="900" letter-spacing="-2"
+        fill="url(#logo)" style="paint-order:stroke">NITRO&#160;RUSH</text>
+  <text x="640" y="200" text-anchor="middle" font-size="26" font-weight="800" letter-spacing="10" fill="#9be7ff">ARCADE STREET RACER</text>
+  <text x="640" y="412" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="3" fill="#dbe9f7">DRIFT · NITRO · BARREL ROLLS · 30 CARS · 100 EVENTS</text>
+</svg>
