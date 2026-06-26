@@ -415,11 +415,9 @@
   <!-- SHOP -->
   <div class="panel hidden" id="panel-shop">
     <h2>SHOP</h2>
-    <div class="sub2" style="margin-bottom:10px">Open <b style="color:#ffcf3f">card packs</b> for random blueprints, or buy specific cards below.</div>
+    <div class="sub2" style="margin-bottom:14px">Open <b style="color:#ffcf3f">card packs</b> for random car blueprints. Cards are also earned from races.</div>
     <div id="packList" class="packs"></div>
-    <div class="sub2" style="margin:14px 0 8px">— INDIVIDUAL CARDS —</div>
-    <div id="shopList" class="cars"></div>
-    <button class="btn btn2 sm" id="shopBack" style="margin-top:8px">‹ BACK</button>
+    <button class="btn btn2 sm" id="shopBack" style="margin-top:20px">‹ BACK</button>
   </div>
 
   <!-- HOW TO PLAY -->
@@ -1002,9 +1000,9 @@ STAGES.forEach((sname, si) => {
     CAMPAIGN.push({
       stage: si, level: l, name: `${sname} ${l+1}`,
       map: gi % MAPS.length,
-      bots: 3 + Math.min(2, si) + (l>=10?1:0),
-      spd: 44 + si*11 + l*0.7,
-      len: 80 + l*4 + si*8,
+      bots: 4 + Math.min(2, si) + (l>=10?1:0),       // 4–7 rivals
+      spd: 50 + si*13 + l*1.1,                        // faster, steeper ramp
+      len: 90 + l*5 + si*10,
       coins: 300 + si*220 + l*35,
       cards: givesCards,
       card: finale ? FINALE_CARD[si % FINALE_CARD.length] : (givesCards ? CARD_POOL[_crN++ % CARD_POOL.length] : CARD_POOL[0]),
@@ -1820,15 +1818,15 @@ function updateBots(dt) {
     if (b.boostT>0) b.boostT -= dt;
     if (b.boostCd<=0 && b.boostT<=0 && !b.finished) {
       const gap0 = S.progress - b.progress;
-      if (gap0 > 1.5 || Math.random()<0.5) { b.boostT = 1.2+Math.random()*0.8; }
-      b.boostCd = 4 + Math.random()*6;
+      if (gap0 > 0.8 || Math.random()<0.7) { b.boostT = 1.4+Math.random()*1.0; }   // boost more often
+      b.boostCd = 2.5 + Math.random()*4;
     }
-    // rubber-band toward player
+    // rubber-band toward player — harder when they're behind
     let tgt = b.base;
     const gap = S.progress - b.progress;
-    if (gap>0) tgt *= 1 + Math.min(0.20, gap*0.018);
-    else       tgt *= 1 - Math.min(0.12, -gap*0.012);
-    if (b.boostT>0) tgt *= 1.45;                 // AI boosting
+    if (gap>0) tgt *= 1 + Math.min(0.30, gap*0.026);   // catch up faster
+    else       tgt *= 1 - Math.min(0.08, -gap*0.009);  // back off less when ahead
+    if (b.boostT>0) tgt *= 1.55;                 // stronger AI boost
     b.speed += (tgt - b.speed) * Math.min(1, 2*dt);
     if (!b.finished) b.progress += (b.speed/SEG_LEN)*dt;
     if (!b.finished && b.progress >= S.finishProgress) { b.finished=true; b.finishOrder = ++S.finishCounter; }
@@ -1970,31 +1968,7 @@ el('packClose').onclick = ()=> el('packResult').classList.add('hidden');
 setInterval(()=>{ if(!el('panel-shop').classList.contains('hidden')) renderPacks(); }, 1000);
 
 function renderShop() {
-  renderPacks();
-  const wrap = el('shopList'); wrap.innerHTML='';
-  CARS.filter(c=>!c.free && !c.keyCost).forEach(c=>{
-    const data = save.cars[c.id];
-    const hex = '#'+c.color.toString(16).padStart(6,'0');
-    const price = cardPrice(c);
-    const div = document.createElement('div');
-    div.className = 'card';
-    div.style.borderColor = tintRGBA(RARITY_COLOR[c.rarity||'common'],0.6);
-    const owned = data.owned;
-    const ready = !owned && data.cards >= c.cardCost;
-    div.innerHTML = `
-      <div class="swatch" style="${carTint(c.id)}"></div>
-      <div class="cname">${c.name}</div><div class="cclass">${c.cls}</div>
-      <div class="cardprog">${owned?'OWNED':(ready?'READY — unlock in Garage':data.cards+'/'+c.cardCost+' cards')}</div>
-      ${owned?'' : `<div style="margin-top:8px;display:flex;gap:6px;justify-content:center">
-        <button class="btn sm buy1" ${save.coins>=price?'':'disabled'}>🪙${price}</button>
-        <button class="btn sm buy5" ${save.coins>=price*5?'':'disabled'}>5× 🪙${price*5}</button>
-      </div>`}`;
-    if (!owned) {
-      div.querySelector('.buy1').onclick = ()=>{ if(save.coins>=price){ save.coins-=price; data.cards++; persist(); renderShop(); refreshHome(); } };
-      div.querySelector('.buy5').onclick = ()=>{ if(save.coins>=price*5){ save.coins-=price*5; data.cards+=5; persist(); renderShop(); refreshHome(); } };
-    }
-    wrap.appendChild(div);
-  });
+  renderPacks();   // cards are no longer purchasable — only from packs & races
 }
 function refreshHome(){ el('homeCar').textContent = carById(save.sel).name; showCoins();
   const hc=el('homeCoins2'); if(hc) hc.textContent = save.coins.toLocaleString();
